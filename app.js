@@ -9,7 +9,6 @@
   const footerOwnerEl = document.getElementById("footer-owner");
   const currentYearEl = document.getElementById("current-year");
   const heroStatsEl = document.getElementById("hero-stats");
-  const filtersEl = document.getElementById("platform-filters");
   const gridEl = document.getElementById("projects-grid");
 
   const modalEl = document.getElementById("project-modal");
@@ -29,46 +28,25 @@
     new Set(projects.flatMap((project) => project.platforms || []))
   );
 
-  const totalLabs = projects.reduce(
-    (sum, p) => sum + (p.sections || []).reduce((s, sec) => s + (sec.labs || []).length, 0),
-    0
-  );
-
   heroStatsEl.innerHTML = [
     `<div class="stat-pill">Проектов: <strong>${projects.length}</strong></div>`,
-    totalLabs ? `<div class="stat-pill">Лабораторных работ: <strong>${totalLabs}</strong></div>` : "",
     allPlatforms.length
       ? `<div class="stat-pill">Платформы: <strong>${allPlatforms.join(", ")}</strong></div>`
       : ""
   ].join("");
 
-  let activeFilter = "Все";
-
-  function renderFilters() {
-    const options = ["Все", ...allPlatforms];
-    filtersEl.innerHTML = options
-      .map(
-        (platform) =>
-          `<button type="button" class="filter-btn ${platform === activeFilter ? "active" : ""}" data-platform="${escapeHtml(platform)}">${escapeHtml(platform)}</button>`
-      )
+  function renderTags(project) {
+    const customTags = (project.tags || [])
+      .map((tag) => `<span class="project-tag">${escapeHtml(tag)}</span>`)
       .join("");
-
-    filtersEl.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.platform;
-        renderFilters();
-        renderProjects();
-      });
-    });
+    const categoryTag = project.category
+      ? `<span class="category-tag">${escapeHtml(project.category)}</span>`
+      : "";
+    return `<div class="card-tags">${categoryTag}${customTags}</div>`;
   }
 
   function renderProjects() {
-    const filtered =
-      activeFilter === "Все"
-        ? projects
-        : projects.filter((p) => (p.platforms || []).includes(activeFilter));
-
-    gridEl.innerHTML = filtered
+    gridEl.innerHTML = projects
       .map((project) => {
         const badges = (project.platforms || [])
           .map((item) => `<span class="badge">${escapeHtml(item)}</span>`)
@@ -87,7 +65,7 @@
             ${videoBlock}
             <div class="card-body">
               <div class="card-top">
-                <span class="category-tag">${escapeHtml(project.category || "Проект")}</span>
+                ${renderTags(project)}
                 ${project.status ? `<span class="status-tag">${escapeHtml(project.status)}</span>` : ""}
               </div>
               <h3 class="card-title">${escapeHtml(project.title)}</h3>
@@ -95,7 +73,7 @@
               <div class="badge-list">${badges}</div>
               <div class="card-actions">
                 <button type="button" class="btn btn-primary" data-open-project="${escapeHtml(project.id)}">
-                  Подробнее и разделы
+                  Подробнее
                 </button>
               </div>
             </div>
@@ -124,6 +102,19 @@
       .map((item) => `<li>${escapeHtml(item)}</li>`)
       .join("");
 
+    const screenshots = (project.screenshots || [])
+      .map(
+        (shot) => `
+          <figure class="screenshot-item">
+            <a href="${escapeHtml(shot.src)}" target="_blank" rel="noopener noreferrer" title="Открыть скриншот в полном размере">
+              <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.caption || project.title)}" loading="lazy" />
+            </a>
+            ${shot.caption ? `<figcaption>${escapeHtml(shot.caption)}</figcaption>` : ""}
+          </figure>
+        `
+      )
+      .join("");
+
     const sections = (project.sections || [])
       .map(
         (sec, idx) => `
@@ -146,7 +137,7 @@
           : ""
       }
       <div class="card-top">
-        <span class="category-tag">${escapeHtml(project.category || "Проект")}</span>
+        ${renderTags(project)}
       </div>
       <h2 class="modal-title" id="modal-title">${escapeHtml(project.title)}</h2>
       <p class="modal-text">${escapeHtml(project.fullDescription || project.shortDescription)}</p>
@@ -155,6 +146,13 @@
         ${platforms}
         ${devices}
       </div>
+
+      ${
+        screenshots
+          ? `<h3 class="modal-subtitle">Скриншоты</h3>
+             <div class="screenshots-grid">${screenshots}</div>`
+          : ""
+      }
 
       ${
         highlights
@@ -199,6 +197,5 @@
       .replace(/'/g, "&#39;");
   }
 
-  renderFilters();
   renderProjects();
 })();

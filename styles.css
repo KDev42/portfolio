@@ -278,12 +278,29 @@ body {
   flex-wrap: wrap;
 }
 
+.card-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .category-tag {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
   border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.project-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -417,6 +434,45 @@ body {
 .sections-accordion {
   display: grid;
   gap: 10px;
+}
+
+.screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.screenshot-item {
+  margin: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.screenshot-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.screenshot-item a {
+  display: block;
+}
+
+.screenshot-item img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.screenshot-item figcaption {
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.35;
 }
 
 .lab-section {

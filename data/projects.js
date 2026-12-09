@@ -10,6 +10,7 @@ window.PORTFOLIO_PROJECTS = [
     id: "analog-electronics",
     title: "Основы аналоговой электроники",
     category: "Виртуальная лаборатория",
+    tags: ["Симулятор"],
     status: "Готовый проект",
     platforms: ["Windows", "macOS", "Android", "iOS"],
     devices: ["ПК", "Планшет", "Смартфон"],
@@ -67,6 +68,24 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     video: "assets/videos/analog-electronics-demo.mp4",
-    poster: "assets/images/analog-electronics-poster.jpg"
+    poster: "assets/images/analog-electronics-poster.jpg",
+    screenshots: [
+      {
+        src: "assets/images/screen-menu.jpg",
+        caption: "Главное меню и выбор лабораторных работ"
+      },
+      {
+        src: "assets/images/screen-async-motor.jpg",
+        caption: "Испытание трёхфазного асинхронного двигателя с ПЧ"
+      },
+      {
+        src: "assets/images/screen-oscilloscope.jpg",
+        caption: "Виртуальный осциллограф и исследование R-L-C цепи"
+      },
+      {
+        src: "assets/images/screen-dc-motor.jpg",
+        caption: "Испытание двигателя постоянного тока"
+      }
+    ]
   }
 ];
